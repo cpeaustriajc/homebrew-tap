@@ -1,0 +1,64 @@
+name: update earnest
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-earnest
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      UPSTREAM: cpeaustriajc/earnest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Find the newest release of earnest
+        id: release
+        run: |
+          tag=$(gh release view --repo "$UPSTREAM" --json tagName --jq .tagName)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+      - name: Stop if the formula already names that version
+        id: current
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          if [ -f Formula/earnest.rb ] && grep -q "/download/v$VERSION/" Formula/earnest.rb; then
+            echo "Formula/earnest.rb already installs earnest $VERSION"
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Download the archives and check each against its checksum
+        if: steps.current.outputs.stale == 'true'
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/dist"
+          gh release download "$TAG" --repo "$UPSTREAM" --dir "$RUNNER_TEMP/dist" \
+            --pattern 'earnest-darwin-*.tar.gz*' --pattern 'earnest-linux-*-gnu.tar.gz*'
+          cd "$RUNNER_TEMP/dist" && sha256sum --check ./*.sha256
+      - name: Write the formula
+        if: steps.current.outputs.stale == 'true'
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: python3 -I scripts/render_formula.py scripts/earnest.rb.in "$VERSION" "$RUNNER_TEMP/dist" > Formula/earnest.rb
+      - name: Commit the formula
+        if: steps.current.outputs.stale == 'true'
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/earnest.rb
+          git commit --message "earnest $VERSION"
+          git push

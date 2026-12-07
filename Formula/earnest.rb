@@ -5,23 +5,23 @@ class Earnest < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/cpeaustriajc/earnest/releases/download/v0.4.0/earnest-darwin-arm64.tar.gz"
-      sha256 "a6222d0c6964f3c7d62e20e9d5efb5b34adfdd9484c56d52c64020d285987c1b"
+      url "https://github.com/cpeaustriajc/earnest/releases/download/v0.4.1/earnest-darwin-arm64.tar.gz"
+      sha256 "f81af72e2589cef4f775e7935442959775467842d50b3e0d0f369c9eadaecc2c"
     end
     on_intel do
-      url "https://github.com/cpeaustriajc/earnest/releases/download/v0.4.0/earnest-darwin-x64.tar.gz"
-      sha256 "9a154f00e4dfb5dd1f5835e8007f24fd87d0556e07077281ff1f6f824e3ea765"
+      url "https://github.com/cpeaustriajc/earnest/releases/download/v0.4.1/earnest-darwin-x64.tar.gz"
+      sha256 "ef84ea2bcd5208a1b5e4028a4c7044c3e059e679a7c461d26b9092e36b37dee5"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/cpeaustriajc/earnest/releases/download/v0.4.0/earnest-linux-arm64-gnu.tar.gz"
-      sha256 "9a12cc57b780a21693bdc02f520967326965b98760d294d6de4be420eb4cd4d6"
+      url "https://github.com/cpeaustriajc/earnest/releases/download/v0.4.1/earnest-linux-arm64-gnu.tar.gz"
+      sha256 "1b8cec26184cbf5fdfb4ead0f25a3643af16cc19127d13340b75b1e75b3f2c1f"
     end
     on_intel do
-      url "https://github.com/cpeaustriajc/earnest/releases/download/v0.4.0/earnest-linux-x64-gnu.tar.gz"
-      sha256 "1bb07d2fd744893a001a7607052e3406323fcadd12c99f5b7b52618e148f916b"
+      url "https://github.com/cpeaustriajc/earnest/releases/download/v0.4.1/earnest-linux-x64-gnu.tar.gz"
+      sha256 "741f0468446a910a2b217e337e5dcad698406f3042ec37b6722532997f76e66d"
     end
   end
 
